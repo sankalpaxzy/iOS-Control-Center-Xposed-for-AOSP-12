@@ -1,0 +1,18 @@
+// Root build file — ColorOS Control Center LSPosed module
+//
+// AGP 8.5 + Gradle 8.9: runs on JDK 17 AND JDK 21, so the IDE's Gradle JVM
+// choice no longer matters (fixes the GradleJvmSupportMatrix sync crash on
+// Android Studio versions that ship JDK 21).
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
